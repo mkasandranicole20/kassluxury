@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kass Luxury: moda femenina, accesorios y piezas con estilo para todos los días.">
+  <title>Kass Luxury | Moda femenina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #211a18;
+      --cream: #fbf7f1;
+      --sand: #eee4d8;
+      --rose: #b56b5a;
+      --rose-dark: #8d4c3e;
+      --moss: #4f6049;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(33, 26, 24, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+    .serif { font-family: "Fraunces", serif; }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: .76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+    }
+    .section-title {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.1rem, 4vw, 4.3rem);
+      line-height: 1.02;
+      letter-spacing: -.035em;
+    }
+    .section-copy {
+      margin: 0;
+      color: rgba(33, 26, 24, .72);
+      line-height: 1.75;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(33, 26, 24, .09);
+      background: rgba(251, 247, 241, .92);
+      backdrop-filter: blur(14px);
+    }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--rose-dark); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .25s ease;
+    }
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-button, .menu-button {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 42px;
+      transition: .2s ease;
+    }
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .cart-button:hover { background: var(--ink); color: white; }
+    .cart-count {
+      display: grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: white;
+      font-size: .72rem;
+    }
+    .menu-button {
+      display: none;
+      width: 42px;
+      padding: 0;
+      font-size: 1.2rem;
+    }
+    .mobile-menu {
+      display: none;
+      padding: 0 0 18px;
+    }
+    .mobile-menu.is-open { display: grid; gap: 12px; }
+    .mobile-menu a {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(33, 26, 24, .09);
+      font-weight: 700;
+    }
+
+    .hero {
+      background: #ded3c4;
+      overflow: hidden;
+    }
+    .hero-grid {
+      width: min(1360px, 100%);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 680px;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 76px clamp(28px, 6vw, 88px);
+    }
+    .hero h1 {
+      margin: 0;
+      max-width: 640px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(3.3rem, 6.5vw, 7rem);
+      line-height: .92;
+      letter-spacing: -.055em;
+    }
+    .hero h1 em {
+      color: var(--rose-dark);
+      font-style: normal;
+    }
+    .hero-description {
+      max-width: 500px;
+      margin: 26px 0 0;
+      font-size: 1.06rem;
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .primary-button, .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .primary-button {
+      background: var(--ink);
+      color: white;
+      border: 1px solid var(--ink);
+    }
+    .primary-button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .secondary-button { border: 1px solid rgba(33, 26, 24, .42); }
+    .secondary-button:hover { background: rgba(255,255,255,.35); }
+    .hero-visual {
+      position: relative;
+      min-height: 540px;
+      overflow: hidden;
+      background: #c9b9aa;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.83) contrast(1.02);
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(33,26,24,.25), transparent 48%);
+    }
+    .hero-badge {
+      position: absolute;
+      z-index: 2;
+      left: 28px;
+      bottom: 28px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(251,247,241,.9);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .categories, .community { padding: 96px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+    .section-heading .section-copy { max-width: 420px; }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .category-card {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 1px solid rgba(33, 26, 24, .09);
+      border-radius: var(--radius-md);
+      background: white;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .category-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .category-icon { font-size: 1.8rem; color: var(--rose-dark); }
+    .category-card strong { font-size: 1.05rem; }
+    .category-card small { display: block; margin-top: 6px; color: rgba(33,26,24,.58); }
+
+    .collection {
+      padding: 96px 0;
+      background: #f0e8de;
+    }
+    .text-link {
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      background: transparent;
+      padding: 0 0 4px;
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 42px 20px;
+    }
+    .product-card { min-width: 0; }
+    .product-image-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: #d8cabc;
+    }
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.2,.75,.25,1), filter .4s ease;
+    }
+    .product-card:hover .product-image { transform: scale(1.055); filter: saturate(1.08); }
+    .product-tag {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(251,247,241,.92);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .product-meta {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 4px 0;
+    }
+    .product-name { margin: 0; font-size: 1rem; }
+    .product-detail { margin: 5px 0 0; color: rgba(33,26,24,.6); font-size: .88rem; }
+    .product-price { margin: 0; font-weight: 800; white-space: nowrap; }
+    .add-button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      transition: .2s ease;
+    }
+    .add-button:hover { background: var(--ink); color: white; }
+
+    .story {
+      padding: 96px 0;
+      background: var(--moss);
+      color: var(--cream);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(40px, 7vw, 90px);
+    }
+    .story-image {
+      position: relative;
+    }
+    .story-image::before {
+      content: "";
+      position: absolute;
+      inset: -12px 12px 12px -12px;
+      border: 1px solid rgba(251,247,241,.45);
+      border-radius: var(--radius-lg);
+    }
+    .story-image img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .story .section-copy { color: rgba(251,247,241,.78); font-size: 1.03rem; }
+    .story-note {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(251,247,241,.28);
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .testimonial {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 265px;
+      padding: 28px;
+      border: 1px solid rgba(33,26,24,.09);
+      border-radius: var(--radius-md);
+      background: white;
+    }
+    .quote {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 1.28rem;
+      line-height: 1.55;
+    }
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--sand);
+    }
+    .client strong { display: block; font-size: .88rem; }
+    .client small { color: rgba(33,26,24,.55); }
+
+    .newsletter {
+      padding: 76px 0;
+      background: var(--sand);
+    }
+    .newsletter-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 30px;
+    }
+    .newsletter-form {
+      display: flex;
+      width: min(100%, 480px);
+    }
+    .newsletter-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 14px 16px;
+      border: 1px solid rgba(33,26,24,.28);
+      border-right: 0;
+      border-radius: 999px 0 0 999px;
+      background: rgba(255,255,255,.62);
+      outline: none;
+    }
+    .newsletter-form button {
+      padding: 14px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 0 999px 999px 0;
+      background: var(--ink);
+      color: white;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 42px 0;
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .footer-grid {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .footer-brand { margin: 0; font-family: "Fraunces", serif; font-size: 2rem; }
+    .footer-copy { margin: 8px 0 0; max-width: 430px; color: rgba(251,247,241,.68); line-height: 1.6; }
+    .copyright { color: rgba(251,247,241,.58); font-size: .73rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: min(360px, calc(100vw - 40px));
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: .86rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(130%);
+      transition: .3s ease;
+      pointer-events: none;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    .reveal { animation: rise .85s cubic-bezier(.16,1,.3,1) both; }
+    .delay-1 { animation-delay: .12s; }
+    .delay-2 { animation-delay: .24s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    :focus-visible { outline: 3px solid #d68f7b; outline-offset: 4px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-button { display: grid; place-items: center; }
+      .hero-grid, .story-grid { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 560px; }
+      .hero-visual { min-height: 500px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .newsletter-box { grid-template-columns: 1fr; align-items: start; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .navbar { min-height: 68px; }
+      .brand { font-size: 1.3rem; }
+      .cart-label { display: none; }
+      .hero-copy { min-height: 520px; padding: 64px 24px; }
+      .hero h1 { font-size: clamp(3.15rem, 16vw, 4.8rem); }
+      .hero-description { font-size: .98rem; }
+      .hero-visual { min-height: 410px; }
+      .categories, .collection, .story, .community { padding: 72px 0; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 34px; }
+      .category-grid, .product-grid { grid-template-columns: 1fr; }
+      .category-card { min-height: 160px; }
+      .product-grid { gap: 38px; }
+      .footer-grid { align-items: start; flex-direction: column; }
+      .newsletter-form { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="container">
+      <nav class="navbar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio">Kass <span>Luxury</span></a>
+
+        <div class="nav-links">
+          <a href="#coleccion">Colección</a>
+          <a href="#historia">Nuestra historia</a>
+          <a href="#comunidad">Comunidad</a>
+        </div>
+
+        <div class="header-actions">
+          <button class="cart-button" id="cart-button" type="button" aria-label="Ver bolsa de compras">
+            <span aria-hidden="true">🛍️</span>
+            <span class="cart-label">Bolsa</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="menu-button" id="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#coleccion">Colección</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#comunidad">Comunidad</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Nueva temporada · 2026</p>
+          <h1 class="reveal delay-1">Tu estilo, tu esencia, tu <em>lujo.</em></h1>
+          <p class="hero-description reveal delay-2">
+            Piezas femeninas y versátiles elegidas para acompañarte todos los días, desde un look relajado hasta tu ocasión más especial.
+          </p>
+          <div class="hero-actions reveal delay-2">
+            <a class="primary-button" href="#coleccion">Ver colección <span aria-hidden="true">↘</span></a>
+            <a class="secondary-button" href="#historia">Conócenos</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=85" alt="Modelo luciendo un conjunto de moda femenina">
+          <span class="hero-badge">Elegancia sin esfuerzo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Encuentra tu estilo</p>
+            <h2 class="section-title">Compra por categoría</h2>
+          </div>
+          <p class="section-copy">Descubre prendas y accesorios pensados para combinar entre sí y crear looks que se sientan realmente tuyos.</p>
+        </div>
+
+        <div class="category-grid">
+          <a class="category-card" href="#coleccion">
+            <span class="category-icon">✦</span>
+            <span><strong>Vestidos</strong><small>Para todos tus planes</small></span>
+          </a>
+          <a class="category-card" href="#coleccion">
+            <span class="category-icon">◒</span>
+            <span><strong>Tops y blusas</strong><small>Básicos con personalidad</small></span>
+          </a>
+          <a class="category-card" href="#coleccion">
+            <span class="category-icon">◌</span>
+            <span><strong>Accesorios</strong><small>El detalle que cambia todo</small></span>
+          </a>
+          <a class="category-card" href="#coleccion">
+            <span class="category-icon">⌁</span>
+            <span><strong>Denim</strong><small>Comodidad y estilo</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection" id="coleccion">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Favoritos de la temporada</p>
+            <h2 class="section-title">La colección Kass</h2>
+          </div>
+          <button class="text-link" id="new-arrivals-button" type="button">Ver recién llegados →</button>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82" alt="Blusa femenina color claro" loading="lazy">
+              <span class="product-tag">Nuevo</span>
+            </div>
+            <div class="product-meta">
+              <div><h3 class="product-name">Blusa Alba</h3><p class="product-detail">Suave · Liviana · Atemporal</p></div>
+              <p class="product-price">$24.990</p>
+            </div>
+            <button class="add-button" type="button" data-product="Blusa Alba">Agregar a la bolsa</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=82" alt="Vestido femenino elegante" loading="lazy">
+              <span class="product-tag">Favorito</span>
+            </div>
+            <div class="product-meta">
+              <div><h3 class="product-name">Vestido Nocturna</h3><p class="product-detail">Elegante · Fluido · Versátil</p></div>
+              <p class="product-price">$39.990</p>
+            </div>
+            <button class="add-button" type="button" data-product="Vestido Nocturna">Agregar a la bolsa</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=82" alt="Collar dorado femenino" loading="lazy">
+              <span class="product-tag">Edición limitada</span>
+            </div>
+            <div class="product-meta">
+              <div><h3 class="product-name">Collar Bruma</h3><p class="product-detail">Acero inoxidable · Dorado</p></div>
+              <p class="product-price">$15.990</p>
+            </div>
+            <button class="add-button" type="button" data-product="Collar Bruma">Agregar a la bolsa</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=82" alt="Bolso femenino en tonos neutros" loading="lazy">
+            </div>
+            <div class="product-meta">
+              <div><h3 class="product-name">Bolso Arcilla</h3><p class="product-detail">Amplio · Cómodo · Minimalista</p></div>
+              <p class="product-price">$32.990</p>
+            </div>
+            <button class="add-button" type="button" data-product="Bolso Arcilla">Agregar a la bolsa</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=82" alt="Lentes de sol femeninos" loading="lazy">
+            </div>
+            <div class="product-meta">
+              <div><h3 class="product-name">Lentes Solana</h3><p class="product-detail">Protección UV · Diseño clásico</p></div>
+              <p class="product-price">$18.990</p>
+            </div>
+            <button class="add-button" type="button" data-product="Lentes Solana">Agregar a la bolsa</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=82" alt="Jeans de mujer en color azul" loading="lazy">
+              <span class="product-tag">Bestseller</span>
+            </div>
+            <div class="product-meta">
+              <div><h3 class="product-name">Denim Clara</h3><p class="product-detail">Tiro alto · Calce recto</p></div>
+              <p class="product-price">$34.990</p>
+            </div>
+            <button class="add-button" type="button" data-product="Denim Clara">Agregar a la bolsa</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="historia">
+      <div class="container story-grid">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=84" alt="Perchero con ropa femenina seleccionada" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow">Nuestra historia</p>
+          <h2 class="section-title">Moda para sentirte segura y auténtica.</h2>
+          <p class="section-copy" style="margin-top: 26px;">
+            Kass Luxury nace con una idea simple: acercarte prendas lindas, combinables y con personalidad. Elegimos cada pieza pensando en mujeres reales, con días distintos y estilos propios.
+          </p>
+          <p class="story-note">Seleccionado con cariño · Pensado para durar</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="community" id="comunidad">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Comunidad Kass</p>
+            <h2 class="section-title">Ellas ya encontraron sus favoritos</h2>
+          </div>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <p class="quote">“La calidad se siente apenas te pruebas la ropa. Todo llegó hermoso y muy bien presentado.”</p>
+            <div class="client">
+              <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="Retrato de clienta" loading="lazy">
+              <span><strong>Camila R.</strong><small>Clienta Kass</small></span>
+            </div>
+          </article>
+          <article class="testimonial">
+            <p class="quote">“Me encantó el calce del vestido. Se ve elegante, pero sigue siendo cómodo para usarlo horas.”</p>
+            <div class="client">
+              <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Retrato de clienta" loading="lazy">
+              <span><strong>Antonia M.</strong><small>Clienta Kass</small></span>
+            </div>
+          </article>
+          <article class="testimonial">
+            <p class="quote">“La colección es demasiado linda y fácil de combinar. Ya quiero pedir mi próxima prenda.”</p>
+            <div class="client">
+              <img class="avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=160&q=80" alt="Retrato de clienta" loading="lazy">
+              <span><strong>Josefa P.</strong><small>Clienta Kass</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <p class="eyebrow">Sé la primera en saber</p>
+          <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3.6rem);">Novedades, lanzamientos y ofertas</h2>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" id="newsletter-email" placeholder="tuemail@ejemplo.com" aria-label="Correo electrónico" required>
+          <button type="submit">Unirme</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Kass Luxury</p>
+        <p class="footer-copy">Moda femenina y accesorios seleccionados para acompañarte con estilo en cada momento.</p>
+      </div>
+      <span class="copyright">© <span id="year"></span> Kass Luxury</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cartCount = document.getElementById('cart-count');
+    const cartButton = document.getElementById('cart-button');
+    const toast = document.getElementById('toast');
+    const menuButton = document.getElementById('menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let cartTotal = 0;
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    }
+
+    document.querySelectorAll('[data-product]').forEach((button) => {
+      button.addEventListener('click', () => {
+        cartTotal += 1;
+        cartCount.textContent = cartTotal;
+        showToast(`${button.dataset.product} se añadió a tu bolsa.`);
+      });
+    });
+
+    cartButton.addEventListener('click', () => {
+      showToast(cartTotal === 0
+        ? 'Tu bolsa está esperando tus favoritos.'
+        : `Tienes ${cartTotal} ${cartTotal === 1 ? 'artículo' : 'artículos'} en tu bolsa.`);
+    });
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.mobile-menu a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+
+    document.getElementById('new-arrivals-button').addEventListener('click', () => {
+      document.querySelector('.product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Estos son los favoritos recién llegados.');
+    });
+
+    document.getElementById('newsletter-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = document.getElementById('newsletter-email');
+      showToast(`¡Listo! ${email.value} quedó inscrito.`);
+      email.value = '';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
